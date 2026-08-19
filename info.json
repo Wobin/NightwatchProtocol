@@ -1,0 +1,17 @@
+{
+	"name": "Nightwatch Protocol",
+	"description": "Lights the shield lamps. The Arbitrator riot shield and the Ogryn slab shield both carry lamp housings that the game never switches on - this brings them up automatically in Lights Out and Ventilation Purge missions, or all the time if you prefer.",
+	"version": "1.1.1",
+	"author": "Wobin",
+	"homepage": "https://www.nexusmods.com/warhammer40kdarktide/mods/1100",
+	"source": "https://github.com/Wobin/NightwatchProtocol",
+	"funding": {
+		"kofi": "https://ko-fi.com/wobin_dwonderdog"
+	},
+	"nexusId": "1100",
+	"order": {
+		"require": [],
+		"this_after": [],
+		"this_before": []
+	}
+}

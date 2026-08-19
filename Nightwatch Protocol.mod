@@ -8,6 +8,5 @@ return {
 			mod_localization = "Nightwatch Protocol/scripts/mods/Nightwatch Protocol/Nightwatch Protocol_localization",
 		})
 	end,
-	version = "1.0.0",
 	packages = {},
 }

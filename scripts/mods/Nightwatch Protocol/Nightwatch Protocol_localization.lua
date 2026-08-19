@@ -39,14 +39,9 @@ return {
 		en = "Outer cone angle in degrees. Lower is a tighter, further-reaching beam.",
 	},
 
-	nwp_colour_R = {
-		en = "Lamp colour red",
-	},
-	nwp_colour_G = {
-		en = "Lamp colour green",
-	},
-	nwp_colour_B = {
-		en = "Lamp colour blue",
+
+	nwp_colour = {
+		en = "Lamp colour",
 	},
 
 	nwp_general_group = {

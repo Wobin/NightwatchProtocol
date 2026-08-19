@@ -1,4 +1,21 @@
 local mod = get_mod("Nightwatch Protocol")
+local function migrate_colour(id)
+	if mod:get(id) ~= nil then
+		return
+	end
+
+	local r = mod:get(id .. "_R")
+	local g = mod:get(id .. "_G")
+	local b = mod:get(id .. "_B")
+
+	if type(r) == "number" and type(g) == "number" and type(b) == "number" then
+		mod:set(id, { 255, r, g, b })
+	end
+end
+
+migrate_colour("nwp_colour")
+
+
 
 return {
 	name = mod:localize("mod_name"),
@@ -15,9 +32,7 @@ return {
 					{ setting_id = "nwp_spot_end",    type = "numeric", default_value = 26, range = { 5, 80 },  decimals_number = 0, title = "nwp_spot_end",    tooltip = "nwp_spot_end_tooltip" },
 					{ setting_id = "nwp_falloff_end", type = "numeric", default_value = 30, range = { 5, 120 }, decimals_number = 0, title = "nwp_falloff_end", tooltip = "nwp_falloff_end_tooltip" },
 					{ setting_id = "nwp_volumetric",  type = "numeric", default_value = 1,  range = { 0, 20 },  decimals_number = 1, title = "nwp_volumetric",  tooltip = "nwp_volumetric_tooltip" },
-					{ setting_id = "nwp_colour_R",    type = "numeric", default_value = 255, range = { 0, 255 }, decimals_number = 0, title = "nwp_colour_R" },
-					{ setting_id = "nwp_colour_G",    type = "numeric", default_value = 255, range = { 0, 255 }, decimals_number = 0, title = "nwp_colour_G" },
-					{ setting_id = "nwp_colour_B",    type = "numeric", default_value = 255, range = { 0, 255 }, decimals_number = 0, title = "nwp_colour_B" },
+					{ setting_id = "nwp_colour",      type = "color",   default_value = { 255, 255, 255, 255 }, has_alpha = false, title = "nwp_colour" },
 					{ setting_id = "nwp_debug",       type = "checkbox", default_value = false, title = "nwp_debug", tooltip = "nwp_debug_tooltip" },
 				},
 			},

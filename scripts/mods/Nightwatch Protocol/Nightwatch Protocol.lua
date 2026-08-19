@@ -1,12 +1,25 @@
 --[[
 	Name: Nightwatch Protocol
 	Author: Wobin
-	Date: 24/07/2026
-	Version: 1.0.0
+	Date: 20/08/2026
 ]]--
 
 local mod = get_mod("Nightwatch Protocol")
-mod.version = "1.0.0"
+
+mod.colour_channel = function(id, index, default)
+	local c = mod:get(id)
+
+	if type(c) == "table" and #c >= 4 then
+		return c[index + 1]
+	end
+
+	local suffix = (index == 1 and "_R") or (index == 2 and "_G") or "_B"
+	local v = mod:get(id .. suffix)
+
+	return type(v) == "number" and v or default
+end
+
+mod.version = mod.get_metadata and mod:get_metadata("version") or "unknown"
 
 local Unit_alive = Unit.alive
 local Unit_world_position = Unit.world_position
@@ -147,9 +160,9 @@ local function refresh_settings()
 		cast_shadows = CAST_SHADOWS,
 		rigid_link = RIGID_LINK,
 		colour = {
-			(mod:get("nwp_colour_R") or 255) / 255,
-			(mod:get("nwp_colour_G") or 255) / 255,
-			(mod:get("nwp_colour_B") or 255) / 255,
+			mod.colour_channel("nwp_colour", 1, 255) / 255,
+			mod.colour_channel("nwp_colour", 2, 255) / 255,
+			mod.colour_channel("nwp_colour", 3, 255) / 255,
 		},
 	}
 
@@ -470,6 +483,10 @@ mod.on_setting_changed = function()
 	end
 end
 
+
+mod.on_settings_reset = function()
+	mod.on_setting_changed()
+end
 mod.on_unload = function()
 	destroy_all()
 	mod.release_package()
